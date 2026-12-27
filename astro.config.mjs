@@ -241,8 +241,13 @@ export default defineConfig({
       ],
     }),
     mdx(),
-    // Writes sitemap-index.xml + sitemap-0.xml at build. The 404 page is excluded.
+    // Writes sitemap-index.xml + sitemap-0.xml at build. The 404 page is excluded. The index also
+    // lists the sitemaps of the open-source docs sites served under this domain.
     sitemap({
+      customSitemaps: [
+        "https://hellalabs.dev/wiremock-testcontainers-nodejs/sitemap.xml",
+        "https://hellalabs.dev/foundryanvil-testcontainers-nodejs/sitemap.xml",
+      ],
       filter: (page) => {
         const { pathname } = new URL(page);
         return (
