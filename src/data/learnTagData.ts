@@ -79,6 +79,12 @@ export const learnTags = {
     from: "#be123c",
     to: "#a21caf",
   },
+  "Execution Environment": {
+    blurb:
+      "The sandbox where code actually runs, with fixed rules for what it can do and what it costs.",
+    from: "#3730a3",
+    to: "#0f6b73",
+  },
   Ideal: {
     blurb: "A goal to aim for. Real systems meet it to different degrees.",
     from: "#a21caf",

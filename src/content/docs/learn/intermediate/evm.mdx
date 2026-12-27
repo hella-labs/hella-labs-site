@@ -1,0 +1,181 @@
+---
+title: Ethereum Virtual Machine (EVM)
+description: What is the Ethereum Virtual Machine (EVM), why does every node run the same code, and why not just use a normal server? Explained in plain English for a five-year-old, a teenager, a tech-savvy adult and a CS grad.
+summary: The shared computer, copied on every Ethereum node, that runs smart contracts by the same strict rules everywhere.
+lastUpdated: 2026-12-26
+related:
+  - learn/basics/smart-contract
+  - learn/basics/gas
+  - learn/basics/ethereum
+sidebar:
+  order: 0
+---
+
+import ExplainTier from "@src/components/learn/ExplainTier.astro";
+import ExplainPoint from "@src/components/learn/ExplainPoint.astro";
+import LearnTags from "@src/components/learn/LearnTags.astro";
+import RelatedGuides from "@src/components/learn/RelatedGuides.astro";
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+<LearnTags tags={["Execution Environment", "Programmability", "Infrastructure"]} />
+
+<ExplainTier tier="kid">
+
+## Explain like I'm 5
+
+<ExplainPoint kind="what">
+  The EVM is like a magic rule book that every kid in class has a copy of. When someone asks for a
+  game to be played, every kid follows the same rules and gets the exact same answer.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  Because everyone follows the same rules and checks each other, nobody can cheat and say they won
+  when they didn't.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  Everyone playing every game at once is slow, and you have to give a token for each step so nobody
+  asks for a game that never ends. The rule book can't peek outside the classroom either: to know if
+  it's raining, a trusted helper has to come in and tell everyone.
+</ExplainPoint>
+
+<ExplainPoint kind="alternative" label="Why don't we just let the teacher play the game?">
+  Then everyone has to trust the teacher, and the teacher could change the rules or pick a favorite
+  without anyone noticing.
+</ExplainPoint>
+
+</ExplainTier>
+
+<ExplainTier tier="teen">
+
+## Explain like I'm 14
+
+<ExplainPoint kind="what">
+  The EVM is the computer that runs the apps on Ethereum. It isn't one machine: thousands of
+  computers around the world each run their own copy and all agree on the result.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  Apps on it run exactly as written, for everyone, with no company able to switch them off or
+  quietly change your balance. And because lots of other networks copy the EVM, the same app works
+  on many chains.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  It's much slower and pricier than a normal computer, since every step costs a fee. And once an app
+  is running, a bug in it can't simply be patched like a phone update. It's also sealed off from the
+  internet: it can't check a price or the weather by itself, so apps rely on special services called
+  oracles to bring that outside information in.
+</ExplainPoint>
+
+<ExplainPoint kind="alternative" label="Why don't we just run apps on a company's servers?">
+  That's how most apps work, but then you have to trust the company not to change the rules, lose
+  your data or lock you out. On the EVM, the rules are public and nobody gets to bend them.
+</ExplainPoint>
+
+</ExplainTier>
+
+<ExplainTier tier="adult">
+
+## Explain like I'm a tech-savvy adult
+
+<ExplainPoint kind="what">
+  The EVM is the runtime that executes [smart contracts](/learn/basics/smart-contract/) on
+  [Ethereum](/learn/basics/ethereum/). Developers write contracts in languages like Solidity,
+  compile them to EVM bytecode and deploy it; every node then runs that bytecode for each
+  transaction and arrives at the same new state.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  It's the de facto standard for programmable blockchains. Layer-2 networks like Arbitrum, Optimism
+  and Base, plus chains like Polygon and BNB Chain, all run the EVM, so contracts, wallets and
+  developer tools work across them with little or no change.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  Every operation costs [gas](/learn/basics/gas/), so on-chain computing and storage are expensive
+  compared with a cloud server. Transactions run one after another rather than in parallel, which
+  caps throughput. Deployed code can't be edited, so teams use upgradeable proxy patterns and
+  audits, and bugs still lose real money. The EVM is also an isolated execution environment with no
+  internet access: a contract can't call an API or read a price feed on its own, so it depends on
+  specialized oracles (like Chainlink) to post off-chain data on-chain, and must trust them to get
+  it right.
+</ExplainPoint>
+
+<ExplainPoint kind="alternative" label="Why don't we just run the app on AWS and publish the code?">
+  Publishing code doesn't prove it's what the server actually runs, and the operator can still
+  change data, censor users or go offline. With the EVM, everyone re-runs the code and can check the
+  result for themselves.
+</ExplainPoint>
+
+</ExplainTier>
+
+<ExplainTier tier="grad">
+
+## Explain like I'm a CS grad
+
+<ExplainPoint kind="what">
+  The EVM is a deterministic, stack-based virtual machine with 256-bit words and a stack up to 1,024
+  deep. It implements Ethereum's state transition function: given the world state and a transaction,
+  it executes bytecode against volatile memory, calldata and each contract's persistent key-value
+  storage to produce the next state.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  Determinism is the point: thousands of untrusted nodes must reach identical state roots, so the
+  EVM has no floating point, no I/O, no system clock or randomness beyond block data, and every
+  opcode is metered in gas. The gas limit makes it quasi-Turing-complete, since any loop halts when
+  gas runs out.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  The 256-bit word size suits hashes and keys but wastes cycles on ordinary arithmetic, and
+  interpreting bytecode is slow next to native code. Execution is sequential, since transactions
+  don't declare which state they'll touch, and storage writes are expensive to keep state growth in
+  check. Contracts can call one another mid-execution, which enables composability but also
+  reentrancy bugs, and deployed code is capped at 24 KB (EIP-170). Determinism also means total
+  isolation: there's no network I/O, since an HTTP response could differ between nodes and break
+  consensus. Off-chain data enters only when an oracle writes it on-chain in a transaction, which
+  reintroduces a trust assumption (the oracle problem) that decentralized oracle networks try to
+  minimize.
+</ExplainPoint>
+
+<ExplainPoint kind="alternative" label="Why don't we just use WebAssembly or a register-based VM?">
+  Ethereum researched WebAssembly (eWASM) but never shipped it, and other designs have tried:
+  Solana's runtime runs transactions in parallel by making them declare their accounts up front, and
+  Arbitrum Stylus runs WASM alongside the EVM. But the EVM's network effect, years of audited
+  contracts, tooling and developers, keeps it the standard, so new chains usually choose
+  compatibility over a cleaner design.
+</ExplainPoint>
+
+</ExplainTier>
+
+## Keep learning
+
+<RelatedGuides />
+
+## Dive deeper
+
+<CardGrid>
+  <LinkCard
+    title="Ethereum Virtual Machine (ethereum.org docs)"
+    description="How the EVM executes transactions, with its state, memory and storage model."
+    href="https://ethereum.org/developers/docs/evm/"
+    target="_blank"
+    rel="noopener"
+  />
+  <LinkCard
+    title="EVM Codes (interactive opcode reference)"
+    description="Every opcode, its gas cost and a playground to step through bytecode."
+    href="https://www.evm.codes/"
+    target="_blank"
+    rel="noopener"
+  />
+  <LinkCard
+    title="Ethereum Yellow Paper"
+    description="The formal specification of the EVM and Ethereum's state transition function."
+    href="https://ethereum.github.io/yellowpaper/paper.pdf"
+    target="_blank"
+    rel="noopener"
+  />
+</CardGrid>

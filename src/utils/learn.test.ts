@@ -10,8 +10,8 @@ import {
   splitTermTitle,
 } from "@src/utils/learn";
 
-const guide = (id: string, title: string, order = 0) => ({
-  id: `learn/basics/${id}`,
+const guide = (id: string, title: string, order = 0, section = "basics") => ({
+  id: `learn/${section}/${id}`,
   data: { title, sidebar: { order } },
 });
 const post = (id: string, tags: string[]) => ({ id, data: { tags } });
@@ -19,12 +19,16 @@ const post = (id: string, tags: string[]) => ({ id, data: { tags } });
 const ether = guide("ether", "Ether (ETH)", 4);
 const ethereum = guide("ethereum", "Ethereum", 3);
 const web3 = guide("web3", "Web3", 0);
+const evm = guide("evm", "Ethereum Virtual Machine (EVM)", 0, "intermediate");
 
 describe("guide paths and terms", () => {
   it("builds the guide path and recognises guides", () => {
     expect(guidePath(ether)).toBe("/learn/basics/ether/");
     expect(isLearnGuide(ether)).toBe(true);
+    expect(isLearnGuide(evm)).toBe(true);
+    expect(guidePath(evm)).toBe("/learn/intermediate/evm/");
     expect(isLearnGuide({ id: "learn" })).toBe(false);
+    expect(isLearnGuide({ id: "learn/other/x" })).toBe(false);
   });
 
   it("splits an abbreviation out of the title", () => {
@@ -38,11 +42,12 @@ describe("guide paths and terms", () => {
     expect(firstSentence("No end")).toBe("No end");
   });
 
-  it("sorts guides by sidebar order", () => {
-    expect(sortGuides([ether, web3, ethereum]).map((g) => g.id)).toEqual([
+  it("sorts guides by section, then sidebar order", () => {
+    expect(sortGuides([evm, ether, web3, ethereum]).map((g) => g.id)).toEqual([
       web3.id,
       ethereum.id,
       ether.id,
+      evm.id,
     ]);
   });
 });

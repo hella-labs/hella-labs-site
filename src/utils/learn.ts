@@ -12,14 +12,18 @@ interface PostLike {
   data: { tags: string[] };
 }
 
-const LEARN_GUIDE_PREFIX = "learn/basics/";
+// Guide sections, in reading order: each is a folder under src/content/docs/learn/ and a sidebar group
+const LEARN_SECTIONS = ["basics", "intermediate"] as const;
+
+const sectionIndex = (id: string) =>
+  LEARN_SECTIONS.findIndex((section) => id.startsWith(`learn/${section}/`));
 
 export function guidePath(guide: { id: string }): string {
   return `/${guide.id}/`;
 }
 
 export function isLearnGuide(entry: { id: string }): boolean {
-  return entry.id.startsWith(LEARN_GUIDE_PREFIX);
+  return sectionIndex(entry.id) !== -1;
 }
 
 // "Ether (ETH)" → name "Ether", alternateName "ETH"
@@ -45,9 +49,15 @@ export function guidesForPost<G extends GuideLike>(post: PostLike, guides: G[]):
   return guides.filter((g) => guideTermSlugs(g.data.title).some((slug) => tags.has(slug)));
 }
 
-// Guides in sidebar order
-export function sortGuides<G extends { data: { sidebar: { order?: number } } }>(guides: G[]): G[] {
-  return guides.toSorted((a, b) => (a.data.sidebar.order ?? 0) - (b.data.sidebar.order ?? 0));
+// Guides in sidebar order: by section (Basics before Intermediate), then by order within it
+export function sortGuides<G extends { id: string; data: { sidebar: { order?: number } } }>(
+  guides: G[],
+): G[] {
+  return guides.toSorted(
+    (a, b) =>
+      sectionIndex(a.id) - sectionIndex(b.id) ||
+      (a.data.sidebar.order ?? 0) - (b.data.sidebar.order ?? 0),
+  );
 }
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

@@ -104,6 +104,7 @@ export const mainNav: NavItem[] = [
     children: [
       { title: "Overview", href: "/learn/", exact: true, icon: "fa6-solid:lightbulb" },
       { title: "Basics", href: "/learn/basics/web3/", icon: "fa6-brands:ethereum" },
+      { title: "Intermediate", href: "/learn/intermediate/evm/", icon: "fa6-solid:microchip" },
     ],
   },
 ];

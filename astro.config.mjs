@@ -233,6 +233,10 @@ export default defineConfig({
       sidebar: [
         { label: "Overview", link: "/learn/" },
         { label: "Basics", items: [{ autogenerate: { directory: "learn/basics" } }] },
+        {
+          label: "Intermediate",
+          items: [{ autogenerate: { directory: "learn/intermediate" } }],
+        },
         { label: "Advanced", items: [{ label: "Videos", link: "/videos/" }] },
       ],
     }),
