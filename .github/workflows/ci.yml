@@ -42,6 +42,9 @@ jobs:
           key: astro-images-${{ runner.os }}-${{ hashFiles('src/assets/images/**', 'astro.config.mjs', 'pnpm-lock.yaml') }}
           restore-keys: astro-images-${{ runner.os }}-
 
+      - name: Generate Astro types
+        run: pnpm exec astro sync
+
       - name: Lint
         run: pnpm lint
 
