@@ -294,6 +294,10 @@ export default defineConfig({
       cssVariable: "--font-jetbrains-mono",
       weights: ["600"],
       styles: ["normal"],
+      // A metric-matched monospace (Courier New) fallback instead of the default sans-serif one:
+      // Arial has to be scaled up ~135% to match the mono advance width, so a late swap made the
+      // display headings flash oversized.
+      fallbacks: ["monospace"],
     },
   ],
 

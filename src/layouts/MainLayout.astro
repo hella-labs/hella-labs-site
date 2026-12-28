@@ -27,6 +27,9 @@ interface Props {
   // Full-screen pages (contact) render without the site header and footer
   bare?: boolean;
   noindex?: boolean;
+  // Preload JetBrains Mono 600, for pages with an above-the-fold display heading in it (the home
+  // hero, the open-source pages' blueprint title), so it doesn't paint in the fallback then swap
+  preloadDisplayFont?: boolean;
 }
 
 const {
@@ -40,6 +43,7 @@ const {
   jsonLd,
   bare = false,
   noindex = false,
+  preloadDisplayFont = false,
 } = Astro.props;
 
 const description = clip(rawDescription);
@@ -146,10 +150,10 @@ const structuredData = [
 
     <!-- Preload the weights painted above the fold on every page, so they're ready before first
          render instead of swapping in from the Arial fallback: 500 = header nav, 700 = headings.
-         Roboto Mono 400 is the body text. -->
+         Roboto Mono 400 is the body text. JetBrains Mono 600 only on pages that ask for it. -->
     <Font cssVariable="--font-poppins" preload={[{ weight: "500" }, { weight: "700" }]} />
     <Font cssVariable="--font-roboto-mono" preload={[{ weight: "400", style: "normal" }]} />
-    <Font cssVariable="--font-jetbrains-mono" />
+    <Font cssVariable="--font-jetbrains-mono" preload={preloadDisplayFont} />
 
     <slot name="head" />
   </head>
