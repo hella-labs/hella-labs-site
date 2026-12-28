@@ -31,7 +31,7 @@ const href = url(path);
           14px/1.5 system-ui,
           sans-serif;
       }
-      html.light {
+      :root[data-theme="light"] {
         color-scheme: light;
         background: #fff;
         color: #475569;
@@ -51,9 +51,11 @@ const href = url(path);
         }
       }
     </style>
+    {/* eslint-disable-next-line astro/no-unsafe-inline-scripts -- must run before first paint, so it can't be an external file */}
     <script is:inline>
       try {
-        if (localStorage.getItem("theme") === "light") document.documentElement.className = "light";
+        if (localStorage.getItem("theme") === "light")
+          document.documentElement.dataset.theme = "light";
       } catch {
         // Storage blocked: keep the dark default
       }

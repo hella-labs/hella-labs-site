@@ -123,9 +123,9 @@ const iconTop = `${iconClass} top-4.75`;
         Name
       </label>
       <div class="relative">
-        <Icon name="fa6-solid:id-badge" class={iconCentered} aria-hidden="true" />
+        <Icon name="fa6-solid:id-badge" class:list={iconCentered} aria-hidden="true" />
         <input
-          class={fieldClass}
+          class:list={fieldClass}
           id="form-name"
           type="text"
           name="name"
@@ -140,7 +140,7 @@ const iconTop = `${iconClass} top-4.75`;
       </div>
       <p
         id="form-name-error"
-        class={errorClass}
+        class:list={errorClass}
         x-show="errors.name"
         x-text="errors.name"
         x-cloak
@@ -151,9 +151,9 @@ const iconTop = `${iconClass} top-4.75`;
         Email
       </label>
       <div class="relative">
-        <Icon name="fa6-solid:envelope" class={iconCentered} aria-hidden="true" />
+        <Icon name="fa6-solid:envelope" class:list={iconCentered} aria-hidden="true" />
         <input
-          class={fieldClass}
+          class:list={fieldClass}
           id="form-email"
           type="email"
           name="email"
@@ -170,7 +170,7 @@ const iconTop = `${iconClass} top-4.75`;
       </div>
       <p
         id="form-email-error"
-        class={errorClass}
+        class:list={errorClass}
         x-show="errors.email"
         x-text="errors.email"
         x-cloak
@@ -181,9 +181,9 @@ const iconTop = `${iconClass} top-4.75`;
         Inquiry Type
       </label>
       <div class="relative">
-        <Icon name="fa6-solid:list-check" class={iconCentered} aria-hidden="true" />
+        <Icon name="fa6-solid:list-check" class:list={iconCentered} aria-hidden="true" />
         <select
-          class={fieldClass}
+          class:list={fieldClass}
           id="form-inquiry"
           name="inquiry_type"
           required
@@ -200,7 +200,7 @@ const iconTop = `${iconClass} top-4.75`;
       </div>
       <p
         id="form-inquiry-error"
-        class={errorClass}
+        class:list={errorClass}
         x-show="errors.inquiry_type"
         x-text="errors.inquiry_type"
         x-cloak
@@ -241,9 +241,9 @@ const iconTop = `${iconClass} top-4.75`;
       <label class="sr-only" for="form-text">
         Message
       </label>
-      <Icon name="fa6-solid:comment-dots" class={iconTop} aria-hidden="true" />
+      <Icon name="fa6-solid:comment-dots" class:list={iconTop} aria-hidden="true" />
       <textarea
-        class={fieldClass}
+        class:list={fieldClass}
         id="form-text"
         name="text"
         rows="5"

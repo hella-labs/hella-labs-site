@@ -1,11 +1,11 @@
 ---
 // Open-source project summary card (on /open-source/)
+import InlineMarkdown from "@src/components/InlineMarkdown.astro";
 import type { CollectionEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
 import OptimizedImage from "@src/components/OptimizedImage.astro";
 import Button from "@src/components/Button.astro";
 import { url } from "@src/utils/path";
-import { renderInline } from "@src/utils/text";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -63,36 +63,38 @@ const externalLink = "inline-flex items-center gap-1.5 border-0! font-semibold h
           class="mt-1.5 size-4 shrink-0 text-success"
           aria-hidden="true"
         />
-        <span set:html={renderInline(item)} />
+        <span>
+          <InlineMarkdown text={item} />
+        </span>
       </li>
     ))}
   </ul>
   <div class="mt-6 flex flex-wrap items-center gap-4">
     {docs && (
-      <a href={docs} target="_blank" rel="noopener" class={externalLink}>
+      <a href={docs} target="_blank" rel="noopener" class:list={externalLink}>
         <Icon name="fa6-solid:book" aria-hidden="true" /> Docs
       </a>
     )}
-    <a href={github} target="_blank" rel="noopener" class={externalLink}>
+    <a href={github} target="_blank" rel="noopener" class:list={externalLink}>
       <Icon name="fa6-brands:github" aria-hidden="true" /> GitHub
     </a>
     {npm && (
-      <a href={npm} target="_blank" rel="noopener" class={externalLink}>
+      <a href={npm} target="_blank" rel="noopener" class:list={externalLink}>
         <Icon name="fa6-brands:npm" aria-hidden="true" /> NPM
       </a>
     )}
     {ethereumOrg && (
-      <a href={ethereumOrg} target="_blank" rel="noopener" class={externalLink}>
+      <a href={ethereumOrg} target="_blank" rel="noopener" class:list={externalLink}>
         <Icon name="fa6-brands:ethereum" aria-hidden="true" /> ethereum.org
       </a>
     )}
     {goPackage && (
-      <a href={goPackage} target="_blank" rel="noopener" class={externalLink}>
+      <a href={goPackage} target="_blank" rel="noopener" class:list={externalLink}>
         <Icon name="fa6-brands:golang" aria-hidden="true" /> Go Reference
       </a>
     )}
     {insights && (
-      <a href={insights} target="_blank" rel="noopener" class={externalLink}>
+      <a href={insights} target="_blank" rel="noopener" class:list={externalLink}>
         <Icon name="fa6-solid:chart-line" aria-hidden="true" /> Open Source Insights
       </a>
     )}

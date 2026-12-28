@@ -24,7 +24,9 @@ const { title, icon, as: Heading = "h3", align = "left", bordered = false, cta }
   ]}
 >
   {!bordered && <Icon name={icon} class="mb-4 size-10 text-primary" aria-hidden="true" />}
-  <Heading class:list={["mt-0! mb-3!", Heading === "h3" ? "text-xl" : "text-lg"]}>
+  <Heading
+    class:list={["mt-0! mb-3!", { "text-xl": Heading === "h3", "text-lg": Heading !== "h3" }]}
+  >
     {bordered && (
       <Icon name={icon} class="mr-1 inline size-[1em] align-[-0.125em]" aria-hidden="true" />
     )}

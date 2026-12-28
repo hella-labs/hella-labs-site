@@ -24,9 +24,10 @@ const gradients = new Map(getTags(await getPosts()).map((tag) => [tag.slug, tag.
           href={url(tagPath(name))}
           class:list={[
             "block rounded bg-linear-135 from-(--tag-from) to-(--tag-to) font-heading leading-tight text-white transition-[transform,box-shadow] hover:-translate-y-0.5 hover:text-white hover:shadow-[0_4px_14px_-4px_var(--tag-from)]",
-            size === "sm"
-              ? "px-2 py-1 text-xs font-medium"
-              : "rounded-lg px-3 py-2 text-sm font-semibold",
+            {
+              "px-2 py-1 text-xs font-medium": size === "sm",
+              "rounded-lg px-3 py-2 text-sm font-semibold": size !== "sm",
+            },
           ]}
           style={`--tag-from: ${from}; --tag-to: ${to}`}
         >

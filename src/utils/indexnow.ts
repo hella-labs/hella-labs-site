@@ -21,7 +21,7 @@ export interface IndexNowPayload {
 
 export function parseSitemap(xml: string): SitemapEntries {
   const entries: SitemapEntries = new Map();
-  for (const [, body] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  for (const [, body = ""] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const loc = /<loc>\s*([^<]+?)\s*<\/loc>/.exec(body)?.[1];
     if (!loc) continue;
     entries.set(decodeXml(loc), /<lastmod>\s*([^<]+?)\s*<\/lastmod>/.exec(body)?.[1]);

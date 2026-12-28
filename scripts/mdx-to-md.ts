@@ -69,7 +69,7 @@ for (const post of posts) {
   }
   const slug = basename(post).replace(/\.mdx$/, "");
   const coverImage = builtOgImage(slug);
-  const { markdown, warnings } = await convertMdxToMarkdown(readFileSync(post, "utf8"), {
+  const { markdown, warnings } = convertMdxToMarkdown(readFileSync(post, "utf8"), {
     slug,
     siteUrl: values.site,
     coverImage,

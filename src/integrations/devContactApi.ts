@@ -42,9 +42,9 @@ export default function devContactApi(): AstroIntegration {
         const env = {
           CONTACT_FROM: "website@hellalabs.dev",
           CONTACT_TO: "dev-stub@localhost",
-          ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) },
+          ASSETS: { fetch: () => Promise.resolve(new Response("Not found", { status: 404 })) },
           SEND_EMAIL: {
-            send: async (email: StubEmail) => {
+            send: (email: StubEmail) => {
               logger.info(
                 [
                   "Email not sent (dev stub):",
@@ -55,7 +55,7 @@ export default function devContactApi(): AstroIntegration {
                   email.text ?? "",
                 ].join("\n"),
               );
-              return { messageId: "dev-stub" };
+              return Promise.resolve({ messageId: "dev-stub" });
             },
           },
         };

@@ -45,7 +45,8 @@ const { siteTitle } = Astro.locals.starlightRoute;
     align-items: center;
   }
 
-  img {
+  /* The <img>s are rendered by <Image>, outside this template */
+  .logo :global(img) {
     height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
     width: auto;
     max-width: 100%;

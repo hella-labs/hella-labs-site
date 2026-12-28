@@ -1,5 +1,6 @@
 ---
 // Blog post, served at /<slug>/ like the original Jekyll permalinks
+import type { InferGetStaticPropsType } from "astro";
 import { getCollection, render } from "astro:content";
 import MainLayout from "@src/layouts/MainLayout.astro";
 import PageShell from "@src/components/PageShell.astro";
@@ -39,6 +40,8 @@ export async function getStaticPaths() {
   const posts = await getPosts();
   return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
 }
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { post, posts } = Astro.props;
 const { Content } = await render(post);

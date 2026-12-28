@@ -3,9 +3,10 @@
 // explainer on every in-text link to a Learn guide: its term in a gradient header, then its
 // `summary` (see addGuideTooltips in src/utils/learn.ts). The tooltip is plain HTML tied to the link by aria-describedby, so it works
 // without JS; src/scripts/tooltips.ts keeps it inside the viewport and lets Escape dismiss it. Styles live in src/styles/starlight.css.
+import TrustedHtml from "@src/components/TrustedHtml.astro";
 import Default from "@astrojs/starlight/components/MarkdownContent.astro";
 import { getCollection } from "astro:content";
-import { learnGuideGradients } from "@src/data/tagColorsData";
+import { gradientAt, learnGuideGradients } from "@src/data/tagColorsData";
 import {
   addGuideTooltips,
   guidePath,
@@ -21,8 +22,8 @@ const guides = sortGuides(await getCollection("docs", isLearnGuide));
 const tooltips = new Map<string, GuideTooltip>(
   guides.flatMap((guide, i) => {
     const { summary } = guide.data;
-    const gradient = learnGuideGradients[i % learnGuideGradients.length];
-    if (!summary || !gradient) return [];
+    const gradient = gradientAt(learnGuideGradients, i);
+    if (!summary) return [];
     return [[url(guidePath(guide)), { title: guide.data.title, summary, ...gradient }]];
   }),
 );
@@ -30,9 +31,7 @@ const html = addGuideTooltips(await Astro.slots.render("default"), tooltips);
 ---
 
 <Default>
-  <Fragment set:html={html} />
+  <TrustedHtml html={html} />
 </Default>
 
-<script>
-  import "@src/scripts/tooltips";
-</script>
+<script src="@src/scripts/tooltips.ts"></script>

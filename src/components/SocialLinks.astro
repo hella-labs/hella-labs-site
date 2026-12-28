@@ -22,7 +22,7 @@ const linkClass = {
   {links.map((link) => (
     <li>
       <a
-        class={linkClass}
+        class:list={linkClass}
         href={resolveHref(link.href)}
         aria-label={link.name}
         {...(link.href.startsWith("http") && { target: "_blank", rel: "noopener" })}

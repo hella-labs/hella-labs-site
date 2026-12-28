@@ -1,5 +1,6 @@
 ---
 // Service offering detail page
+import type { InferGetStaticPropsType } from "astro";
 import { getCollection, render } from "astro:content";
 import MainLayout from "@src/layouts/MainLayout.astro";
 import PageShell from "@src/components/PageShell.astro";
@@ -19,6 +20,8 @@ export async function getStaticPaths() {
   const services = await getCollection("services");
   return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
 }
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { service } = Astro.props;
 const { Content } = await render(service);

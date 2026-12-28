@@ -111,7 +111,8 @@ export const siteData = {
 
   // Comments load on demand when the reader clicks "Show Comments"
   disqus: {
-    enabled: true,
+    // Feature flag: widened to boolean so `as const` doesn't make `enabled &&` checks look constant
+    enabled: true as boolean,
     shortname: "dsq-count-scr",
     title: "Start the conversation",
     buttonText: "Show Comments",

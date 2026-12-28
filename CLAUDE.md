@@ -48,7 +48,8 @@ Run `pnpm validate` to do all of these in one go (it also checks Prettier format
 - The site is fully static (SSG). Don't add an SSR adapter or on-demand rendering unless asked.
 - Render on the server by default. Only add client-side JS when you need interactivity.
 - For interactivity, use **Alpine.js** (`x-data`, `x-model`, …), which is started globally in `MainLayout`. Don't add a UI framework (React/Vue/Svelte) for small widgets.
-- Keep component `<script>` tags small. Astro bundles and dedupes them; avoid `is:inline` unless you need it.
+- Put client code in `src/scripts/*.ts` and load it with `<script src="@src/scripts/name.ts"></script>`: Astro still bundles and dedupes it, and lint (`astro/no-unsafe-inline-scripts`) rejects inline script bodies. `is:inline` is only for code that must run before first paint (the theme script), with a documented exception.
+- Don't use `set:html` directly (lint rejects it). Use `JsonLd` for structured data, `InlineMarkdown` for text with `**bold**`, and `TrustedHtml` only for trusted build-time HTML (icon SVGs, Starlight output).
 
 ### Components
 
@@ -103,7 +104,9 @@ The lint step enforces a11y rules (`astro/jsx-a11y/*`). In particular:
 
 ### TypeScript
 
-- The project uses `astro/tsconfigs/strict`. Don't use `any` and don't add `@ts-ignore`. Fix the types instead.
+- The project uses `astro/tsconfigs/strict` plus `noUncheckedIndexedAccess`, so indexing an array or record can return `undefined`: handle it. Don't use `any` and don't add `@ts-ignore`. Fix the types instead.
+- Lint is type-aware, in `.ts` files and in `.astro` frontmatter and template expressions: no floating or misused promises (await them, or mark fire-and-forget calls with `void`), no `any` flowing into typed code, and no conditions the types already prove.
+- Dynamic routes type their props with `type Props = InferGetStaticPropsType<typeof getStaticPaths>`.
 - Prefix intentionally unused variables or args with `_`.
 
 ## Conventions

@@ -1,5 +1,6 @@
 ---
 // Blog feed pages 2…N (page 1 is the homepage), matching the Jekyll /page/:num/ paths
+import type { InferGetStaticPropsType } from "astro";
 import type { GetStaticPaths } from "astro";
 import MainLayout from "@src/layouts/MainLayout.astro";
 import PageShell from "@src/components/PageShell.astro";
@@ -10,10 +11,13 @@ import { breadcrumbJsonLd, itemListJsonLd, webPageJsonLd, withBrand } from "@src
 
 export const getStaticPaths = (async ({ paginate }) => {
   const posts = await getPosts();
+
   return paginate(posts, { pageSize: siteData.blog.pageSize }).filter(
     ({ props }) => props.page.currentPage > 1,
   );
 }) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { page } = Astro.props;
 const n = page.currentPage;

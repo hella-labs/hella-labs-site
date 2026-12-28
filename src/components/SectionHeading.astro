@@ -13,11 +13,16 @@ const { title, as: Tag = "h2", size = "md", class: className } = Astro.props;
 <div
   class:list={[
     "relative z-0 flex flex-wrap items-center justify-between md:after:absolute md:after:-z-10 md:after:h-px md:after:w-full md:after:bg-line",
-    size === "md" ? "mb-8" : "mb-6",
+    { "mb-8": size === "md", "mb-6": size !== "md" },
     className,
   ]}
 >
-  <Tag class:list={["bg-surface pr-5", size === "md" ? "text-2xl" : "pr-4 text-lg font-semibold"]}>
+  <Tag
+    class:list={[
+      "bg-surface pr-5",
+      { "text-2xl": size === "md", "pr-4 text-lg font-semibold": size !== "md" },
+    ]}
+  >
     {title}
   </Tag>
   <slot />

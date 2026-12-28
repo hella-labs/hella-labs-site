@@ -29,7 +29,7 @@ const box = {
   <Heading
     class:list={[
       "mt-0!",
-      variant === "card" ? "mb-4 text-2xl" : "mb-4 text-3xl",
+      { "mb-4 text-2xl": variant === "card", "mb-4 text-3xl": variant !== "card" },
       variant === "banner" && "text-white",
     ]}
   >
@@ -60,7 +60,10 @@ const box = {
         href={url(link.href)}
         class:list={[
           "underline underline-offset-2",
-          variant === "banner" ? "text-white hover:text-white" : "hover:text-primary",
+          {
+            "text-white hover:text-white": variant === "banner",
+            "hover:text-primary": variant !== "banner",
+          },
         ]}
       >
         {link.label}

@@ -76,13 +76,12 @@ const calloutLabels: Record<string, string> = {
   caution: "Caution",
 };
 
-export async function convertMdxToMarkdown(
-  source: string,
-  options: ConvertOptions,
-): Promise<ConvertResult> {
+export function convertMdxToMarkdown(source: string, options: ConvertOptions): ConvertResult {
   const siteUrl = options.siteUrl.replace(/\/+$/, "");
   const match = FRONTMATTER.exec(source);
-  const data: Record<string, unknown> = match ? (parseYaml(match[1]) ?? {}) : {};
+  const parsed: unknown = match?.[1] ? parseYaml(match[1]) : undefined;
+  const data: Record<string, unknown> =
+    typeof parsed === "object" && parsed !== null ? (parsed as Record<string, unknown>) : {};
   const body = match ? source.slice(match[0].length) : source;
   const ctx: Context = { source: body, siteUrl, warnings: [] };
 
@@ -403,12 +402,12 @@ function stringAttr(node: JsxElement, name: string): string | undefined {
 // Reads string fields of an object-literal attribute, e.g. button={{ label: "Go", href: "/x/" }}
 function objectAttr(node: JsxElement, name: string): Record<string, string> {
   const attr = node.attributes.find((a) => a.type === "mdxJsxAttribute" && a.name === name);
-  if (!attr || attr.type !== "mdxJsxAttribute" || !attr.value || typeof attr.value === "string") {
+  if (attr?.type !== "mdxJsxAttribute" || !attr.value || typeof attr.value === "string") {
     return {};
   }
   const fields: Record<string, string> = {};
   for (const [, key, , value] of attr.value.value.matchAll(/(\w+)\s*:\s*(["'`])(.*?)\2/g)) {
-    fields[key] = value;
+    if (key !== undefined && value !== undefined) fields[key] = value;
   }
   return fields;
 }

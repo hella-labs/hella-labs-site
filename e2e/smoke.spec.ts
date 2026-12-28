@@ -43,7 +43,7 @@ for (const { path, h1, chrome = true } of pages) {
 
 test("the newest post in the feed renders", async ({ page, request }) => {
   const feed = await (await request.get("/feed.xml")).text();
-  const link = feed.match(/<item>.*?<link>([^<]+)<\/link>/s)?.[1];
+  const link = /<item>.*?<link>([^<]+)<\/link>/s.exec(feed)?.[1];
   expect(link, "feed.xml has no items").toBeTruthy();
 
   const errors = trackErrors(page);

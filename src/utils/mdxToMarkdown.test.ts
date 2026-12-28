@@ -3,14 +3,14 @@ import { convertMdxToMarkdown } from "@src/utils/mdxToMarkdown";
 
 const site = "https://hellalabs.dev";
 
-async function body(mdx: string) {
-  const { markdown, warnings } = await convertMdxToMarkdown(mdx, { slug: "post", siteUrl: site });
+function body(mdx: string) {
+  const { markdown, warnings } = convertMdxToMarkdown(mdx, { slug: "post", siteUrl: site });
   return { md: markdown.replace(/^---\n[\s\S]*?\n---\n\n/, ""), warnings };
 }
 
 describe("convertMdxToMarkdown", () => {
-  it("reduces frontmatter to portable fields", async () => {
-    const { markdown } = await convertMdxToMarkdown(
+  it("reduces frontmatter to portable fields", () => {
+    const { markdown } = convertMdxToMarkdown(
       [
         "---",
         'title: "Hello"',
@@ -58,8 +58,8 @@ describe("convertMdxToMarkdown", () => {
   ].join("\n");
   const cover = `${site}/_astro/x.jpg`;
 
-  it("writes Hashnode frontmatter with comma-separated tag slugs (max 5)", async () => {
-    const { markdown, warnings } = await convertMdxToMarkdown(post, {
+  it("writes Hashnode frontmatter with comma-separated tag slugs (max 5)", () => {
+    const { markdown, warnings } = convertMdxToMarkdown(post, {
       slug: "hello",
       siteUrl: site,
       coverImage: cover,
@@ -88,8 +88,8 @@ describe("convertMdxToMarkdown", () => {
     expect(warnings).toEqual([]);
   });
 
-  it("writes Dev.to frontmatter with alphanumeric tags (max 4) and draft support", async () => {
-    const { markdown, warnings } = await convertMdxToMarkdown(post, {
+  it("writes Dev.to frontmatter with alphanumeric tags (max 4) and draft support", () => {
+    const { markdown, warnings } = convertMdxToMarkdown(post, {
       slug: "hello",
       siteUrl: site,
       coverImage: cover,
@@ -118,15 +118,15 @@ describe("convertMdxToMarkdown", () => {
     expect(warnings).toEqual(["Dev.to allows 4 tags; dropped rxjs"]);
   });
 
-  it("drops imports and turns Callouts into labeled blockquotes", async () => {
-    const { md } = await body(
+  it("drops imports and turns Callouts into labeled blockquotes", () => {
+    const { md } = body(
       'import X from "./x";\n\n<Callout type="tip">\n\nKeep it **simple**.\n\n</Callout>\n',
     );
     expect(md).toBe("> **Tip:** Keep it **simple**.\n");
   });
 
-  it("converts CodePen, IconDivider and CtaSection", async () => {
-    const { md } = await body(
+  it("converts CodePen, IconDivider and CtaSection", () => {
+    const { md } = body(
       [
         '<CodePen slug="abc" title="Demo" />',
         "",
@@ -156,8 +156,8 @@ describe("convertMdxToMarkdown", () => {
     );
   });
 
-  it("makes root-relative links and images absolute", async () => {
-    const { md } = await body(
+  it("makes root-relative links and images absolute", () => {
+    const { md } = body(
       '[Team](/team/) ![Alt](/images/a.gif)\n\n<img src="/images/b.png" alt="" />\n',
     );
     expect(md).toContain(`[Team](${site}/team/)`);
@@ -165,16 +165,16 @@ describe("convertMdxToMarkdown", () => {
     expect(md).toContain(`<img src="${site}/images/b.png" alt="" />`);
   });
 
-  it("keeps other HTML and unwraps unknown components with a warning", async () => {
-    const { md, warnings } = await body(
+  it("keeps other HTML and unwraps unknown components with a warning", () => {
+    const { md, warnings } = body(
       '<div className="fx">Hi</div>\n\n<Mystery>\n\nInner text\n\n</Mystery>\n',
     );
     expect(md).toBe('<div class="fx">Hi</div>\n\nInner text\n');
     expect(warnings).toEqual(["Unknown component <Mystery> was unwrapped to its children"]);
   });
 
-  it("leaves code blocks untouched", async () => {
+  it("leaves code blocks untouched", () => {
     const code = "```tsx\nimport { X } from 'y';\n<Callout>{value}</Callout>\n```\n";
-    expect((await body(code)).md).toBe(code);
+    expect(body(code).md).toBe(code);
   });
 });

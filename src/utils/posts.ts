@@ -1,7 +1,7 @@
 // Blog post queries and helpers: sorting, reading time, tags, related/featured posts.
 import { getCollection, type CollectionEntry } from "astro:content";
 import { blogSeries, type BlogSeries, type SeriesId } from "@src/data/seriesData";
-import { tagGradients, type TagGradient } from "@src/data/tagColorsData";
+import { gradientAt, tagGradients, type TagGradient } from "@src/data/tagColorsData";
 import { tagSlug } from "@src/utils/text";
 
 export { tagSlug };
@@ -64,7 +64,7 @@ export function getTags(posts: Post[]): Tag[] {
   }
   return [...tags.values()]
     .sort((a, b) => a.name.localeCompare(b.name))
-    .map((tag, i) => ({ ...tag, gradient: tagGradients[i % tagGradients.length] }));
+    .map((tag, i) => ({ ...tag, gradient: gradientAt(tagGradients, i) }));
 }
 
 export function postsWithTag(posts: Post[], slug: string): Post[] {

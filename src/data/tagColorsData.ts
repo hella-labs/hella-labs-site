@@ -7,7 +7,10 @@ export interface TagGradient {
   to: string;
 }
 
-export const tagGradients: TagGradient[] = [
+// A palette with at least one entry, so its first gradient is always there to fall back on
+type Palette = [TagGradient, ...TagGradient[]];
+
+export const tagGradients: Palette = [
   { from: "#d60067", to: "#8311c0" }, // neon: header pink → purple
   { from: "#ae00ee", to: "#4643ec" }, // primary purple → dusk indigo
   { from: "#c2410c", to: "#be185d" }, // sunset orange → rose
@@ -22,9 +25,14 @@ export const tagGradients: TagGradient[] = [
 // Header gradients for Learn guide tooltips (src/components/starlight/MarkdownContent.astro), one
 // per guide in sidebar order: the blog palette, then extra entries so more guides stay unique
 // without reshuffling the blog's tag colors. Add an entry here when adding a guide past the end.
-export const learnGuideGradients: TagGradient[] = [
+export const learnGuideGradients: Palette = [
   ...tagGradients,
   { from: "#9a3412", to: "#7c3aed" }, // ember → violet
   { from: "#155e75", to: "#be185d" }, // deep teal → rose
   { from: "#4c1d95", to: "#0f766e" }, // indigo → teal
 ];
+
+// The palette's gradient for the item at `index`, cycling back to the start past the end
+export function gradientAt(palette: Palette, index: number): TagGradient {
+  return palette[index % palette.length] ?? palette[0];
+}

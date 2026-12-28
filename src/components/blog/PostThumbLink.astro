@@ -35,7 +35,7 @@ const href = url(postPath(post));
     {label && (
       <span class="font-heading text-sm tracking-wide text-fg-muted uppercase">{label}</span>
     )}
-    <h3 class:list={["text-base leading-relaxed font-semibold", label ? "mt-2" : "mb-2"]}>
+    <h3 class:list={["text-base leading-relaxed font-semibold", { "mt-2": label, "mb-2": !label }]}>
       <a
         href={href}
         class="underline decoration-transparent decoration-[1.4px] underline-offset-2 hover:decoration-heading"

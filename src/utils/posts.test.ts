@@ -28,6 +28,13 @@ function post(id: string, date: string, tags: string[], extra: Partial<Post["dat
   } as unknown as Post;
 }
 
+// The item at `index`, failing the test if there isn't one
+function nth<T>(items: readonly T[], index: number): T {
+  const item = items[index];
+  if (item === undefined) throw new Error(`No item at index ${index}`);
+  return item;
+}
+
 // Newest first, like getPosts()
 const posts = [
   post("c", "2025-08-05T00:00:00Z", ["Solidity", "Testing"], { featured: true }),
@@ -41,12 +48,12 @@ describe("formatting", () => {
   });
 
   it("builds post and tag paths", () => {
-    expect(postPath(posts[0])).toBe("/c/");
+    expect(postPath(nth(posts, 0))).toBe("/c/");
     expect(tagPath("Smart Contracts")).toBe("/tags/smart-contracts/");
   });
 
   it("estimates reading time", () => {
-    const words = (n: number) => ({ ...posts[0], body: "word ".repeat(n) }) as Post;
+    const words = (n: number) => ({ ...nth(posts, 0), body: "word ".repeat(n) }) as Post;
     expect(readingTime(words(100))).toBe("1 min read");
     expect(readingTime(words(900))).toBe("5 min read");
   });
@@ -74,7 +81,7 @@ describe("tags", () => {
 
 describe("post lists", () => {
   it("finds related posts by shared tags, excluding the post itself", () => {
-    expect(getRelatedPosts(posts[1], posts).map((p) => p.id)).toEqual(["c"]);
+    expect(getRelatedPosts(nth(posts, 1), posts).map((p) => p.id)).toEqual(["c"]);
   });
 
   it("returns featured posts except the excluded one", () => {
@@ -82,7 +89,7 @@ describe("post lists", () => {
   });
 
   it("finds newer and older neighbours", () => {
-    const { newer, older } = getAdjacentPosts(posts[1], posts);
+    const { newer, older } = getAdjacentPosts(nth(posts, 1), posts);
     expect(newer?.id).toBe("c");
     expect(older?.id).toBe("a");
   });
@@ -99,8 +106,8 @@ describe("post lists", () => {
     ];
 
     it("lists a post's series in part order, and nothing outside a series", () => {
-      expect(getSeriesPosts(parts[1], parts).map((p) => p.id)).toEqual(["p1", "p2"]);
-      expect(getSeriesPosts(parts[3], parts)).toEqual([]);
+      expect(getSeriesPosts(nth(parts, 1), parts).map((p) => p.id)).toEqual(["p1", "p2"]);
+      expect(getSeriesPosts(nth(parts, 3), parts)).toEqual([]);
     });
 
     it("groups every series, most recently updated first, with its data", () => {
@@ -109,7 +116,7 @@ describe("post lists", () => {
         [other, ["other-1"]],
         [realTime, ["p1", "p2"]],
       ]);
-      expect(all[1].name).toBe(blogSeries[realTime].name);
+      expect(nth(all, 1).name).toBe(blogSeries[realTime].name);
     });
 
     it("counts a series' planned parts, or its published ones once they outnumber them", () => {
@@ -129,6 +136,8 @@ describe("post lists", () => {
       [2025, 2],
       [2024, 1],
     ]);
-    expect(groups[0].months).toEqual([{ name: "August", posts: [posts[0], posts[1]] }]);
+    expect(nth(groups, 0).months).toEqual([
+      { name: "August", posts: [nth(posts, 0), nth(posts, 1)] },
+    ]);
   });
 });

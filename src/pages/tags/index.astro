@@ -61,13 +61,4 @@ const description =
   </PageShell>
 </MainLayout>
 
-<script>
-  import { tagSlug } from "@src/utils/text";
-
-  const legacyTag = new URLSearchParams(window.location.search).get("tag");
-  if (legacyTag) {
-    window.location.replace(
-      `${import.meta.env.BASE_URL.replace(/\/$/, "")}/tags/${tagSlug(legacyTag)}/`,
-    );
-  }
-</script>
+<script src="@src/scripts/legacyTagRedirect.ts"></script>

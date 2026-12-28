@@ -29,7 +29,7 @@ const { title, posts, nextUrl, prevUrl, as = "h2" } = Astro.props;
     ))}
   </div>
 
-  {(nextUrl || prevUrl) && (
+  {[nextUrl, prevUrl].some(Boolean) && (
     <nav class="mt-8 flex justify-center gap-4" aria-label="Post pages">
       {prevUrl && (
         <Button href={prevUrl} variant="light">

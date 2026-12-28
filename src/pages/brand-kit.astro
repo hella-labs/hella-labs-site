@@ -1,5 +1,6 @@
 ---
 // Brand kit: logos and social covers to download, plus the color palette and typefaces
+import InlineMarkdown from "@src/components/InlineMarkdown.astro";
 import { Icon } from "astro-icon/components";
 import MainLayout from "@src/layouts/MainLayout.astro";
 import PageShell from "@src/components/PageShell.astro";
@@ -13,7 +14,6 @@ import {
   brandPaletteNotes,
 } from "@src/data/brandData";
 import { siteData } from "@src/data/siteData";
-import { renderInline } from "@src/utils/text";
 import { url } from "@src/utils/path";
 import { breadcrumbJsonLd, organizationRef, webPageJsonLd, withBrand } from "@src/utils/seo";
 
@@ -56,14 +56,14 @@ const downloadClass =
         .
       </p>
 
-      <section class={sectionClass} aria-labelledby="brand-logos">
-        <h2 id="brand-logos" class={headingClass}>
+      <section class:list={sectionClass} aria-labelledby="brand-logos">
+        <h2 id="brand-logos" class:list={headingClass}>
           Logos
         </h2>
-        <p class={introClass}>High-resolution 1008 × 1044 JPGs.</p>
+        <p class:list={introClass}>High-resolution 1008 × 1044 JPGs.</p>
         <ul class="grid gap-6 sm:grid-cols-3">
           {brandLogos.map((asset) => (
-            <li class={cardClass}>
+            <li class:list={cardClass}>
               <OptimizedImage
                 src={asset.image}
                 alt={asset.alt}
@@ -74,7 +74,7 @@ const downloadClass =
               <div class="flex flex-1 flex-col gap-2 p-4">
                 <h3 class="text-base">{asset.title}</h3>
                 <p class="text-sm text-fg-muted">{asset.usage}</p>
-                <a href={asset.image.src} download={asset.fileName} class={downloadClass}>
+                <a href={asset.image.src} download={asset.fileName} class:list={downloadClass}>
                   <Icon name="fa6-solid:download" class="size-3.5" aria-hidden="true" />
                   Download<span class="sr-only"> {asset.title}</span>
                 </a>
@@ -84,16 +84,16 @@ const downloadClass =
         </ul>
       </section>
 
-      <section class={sectionClass} aria-labelledby="brand-covers">
-        <h2 id="brand-covers" class={headingClass}>
+      <section class:list={sectionClass} aria-labelledby="brand-covers">
+        <h2 id="brand-covers" class:list={headingClass}>
           Social covers
         </h2>
-        <p class={introClass}>
+        <p class:list={introClass}>
           Profile banners sized for each network, plus a general-purpose wordmark.
         </p>
         <ul class="grid gap-6">
           {brandCovers.map((asset) => (
-            <li class={cardClass}>
+            <li class:list={cardClass}>
               <OptimizedImage
                 src={asset.image}
                 alt={asset.alt}
@@ -106,7 +106,7 @@ const downloadClass =
                   <h3 class="text-base">{asset.title}</h3>
                   <p class="text-sm text-fg-muted">{asset.usage}</p>
                 </div>
-                <a href={asset.image.src} download={asset.fileName} class={downloadClass}>
+                <a href={asset.image.src} download={asset.fileName} class:list={downloadClass}>
                   <Icon name="fa6-solid:download" class="size-3.5" aria-hidden="true" />
                   Download<span class="sr-only"> {asset.title}</span>
                 </a>
@@ -116,11 +116,11 @@ const downloadClass =
         </ul>
       </section>
 
-      <section class={sectionClass} aria-labelledby="brand-colors">
-        <h2 id="brand-colors" class={headingClass}>
+      <section class:list={sectionClass} aria-labelledby="brand-colors">
+        <h2 id="brand-colors" class:list={headingClass}>
           Colors
         </h2>
-        <p class={introClass}>Our signature neon gradient sets the tone across the site.</p>
+        <p class:list={introClass}>Our signature neon gradient sets the tone across the site.</p>
         <div
           class="mb-6 h-16 rounded-xl bg-linear-to-r from-gradient-from to-gradient-to"
           aria-hidden="true"
@@ -140,23 +140,27 @@ const downloadClass =
 
         <div class="mt-10 [&_strong]:font-semibold [&_strong]:text-emphasis">
           <h3 class="mb-2 text-xl sm:text-2xl">{brandPaletteNotes.title}</h3>
-          <p class="mb-6" set:html={renderInline(brandPaletteNotes.intro)} />
+          <p class="mb-6">
+            <InlineMarkdown text={brandPaletteNotes.intro} />
+          </p>
           <ul class="grid gap-4 sm:grid-cols-2">
             {brandPaletteNotes.principles.map((principle) => (
               <li class="rounded-xl border border-line p-5">
                 <h4 class="mb-2 text-base text-heading">{principle.title}</h4>
-                <p class="text-sm" set:html={renderInline(principle.text)} />
+                <p class="text-sm">
+                  <InlineMarkdown text={principle.text} />
+                </p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section class={sectionClass} aria-labelledby="brand-type">
-        <h2 id="brand-type" class={headingClass}>
+      <section class:list={sectionClass} aria-labelledby="brand-type">
+        <h2 id="brand-type" class:list={headingClass}>
           Typography
         </h2>
-        <p class={introClass}>All three typefaces are free on Google Fonts.</p>
+        <p class:list={introClass}>All three typefaces are free on Google Fonts.</p>
         <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {brandFonts.map((font) => (
             <li class="rounded-xl border border-line bg-surface-muted p-5">

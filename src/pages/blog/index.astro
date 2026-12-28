@@ -44,13 +44,13 @@ const countClass = "text-base font-medium text-fg-muted";
       {years.map((group) => (
         <section class="mb-15 last:mb-0" aria-labelledby={`year-${group.year}`}>
           <h2 id={`year-${group.year}`} class="mb-6 text-[1.75rem]">
-            {group.year} <sup class={countClass}>{group.count}</sup>
+            {group.year} <sup class:list={countClass}>{group.count}</sup>
           </h2>
           <div class="grid gap-x-8 lg:grid-cols-[10rem_1fr]">
             {group.months.map((month) => (
               <>
                 <h3 class="text-xl font-semibold max-lg:mb-6">
-                  {month.name} <sup class={countClass}>{month.posts.length}</sup>
+                  {month.name} <sup class:list={countClass}>{month.posts.length}</sup>
                 </h3>
                 <ul class="mb-8 grid gap-x-8 last:mb-0 sm:mb-12 md:grid-cols-2">
                   {month.posts.map((post) => (

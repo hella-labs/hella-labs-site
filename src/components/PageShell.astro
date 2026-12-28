@@ -12,7 +12,7 @@ interface Props {
 const { currentPostId, class: className } = Astro.props;
 ---
 
-<Container class={className}>
+<Container class:list={className}>
   <div class="grid gap-x-8 lg:grid-cols-12">
     <div class="min-w-0 lg:col-span-8">
       <slot />

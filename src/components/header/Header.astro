@@ -91,7 +91,7 @@ const linkClass =
                   <li class="mb-1 lg:hidden">
                     <a
                       href={url(item.href)}
-                      class={linkClass}
+                      class:list={linkClass}
                       aria-current={isActivePath(pathname, item.href, true) ? "page" : undefined}
                     >
                       <Icon
@@ -106,7 +106,7 @@ const linkClass =
                     <li class="mb-1 last:mb-0">
                       <a
                         href={url(resolveNav(child.href))}
-                        class={linkClass}
+                        class:list={linkClass}
                         aria-current={
                           isActivePath(pathname, resolveNav(child.href), child.exact)
                             ? "page"

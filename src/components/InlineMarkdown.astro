@@ -1,0 +1,14 @@
+---
+// Plain text with **bold** spans (site data such as hero and brand-kit copy), rendered as HTML.
+// renderInline() escapes the text before adding <strong>, so it takes text, never HTML.
+import { renderInline } from "@src/utils/text";
+
+interface Props {
+  text: string;
+}
+
+const html = renderInline(Astro.props.text);
+---
+
+{/* eslint-disable-next-line astro/no-set-html-directive -- renderInline() escapes the text first */}
+<Fragment set:html={html} />

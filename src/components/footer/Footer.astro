@@ -49,7 +49,7 @@ const navLinkClass =
       </div>
 
       <div class="md:col-span-2 lg:col-span-4">
-        <h2 class={titleClass}>Recent Posts</h2>
+        <h2 class:list={titleClass}>Recent Posts</h2>
         <ul class="max-w-96 space-y-6 max-lg:max-w-none">
           {recentPosts.map((post) => (
             <li>
@@ -60,11 +60,11 @@ const navLinkClass =
       </div>
 
       <nav class="lg:col-span-2" aria-label="Services">
-        <h2 class={titleClass}>Services</h2>
+        <h2 class:list={titleClass}>Services</h2>
         <ul class="flex flex-col items-start gap-3">
           {services.map((item) => (
             <li>
-              <a class={navLinkClass} href={url(item.href)}>
+              <a class:list={navLinkClass} href={url(item.href)}>
                 {item.title}
               </a>
             </li>
@@ -73,11 +73,11 @@ const navLinkClass =
       </nav>
 
       <nav class="lg:col-span-2" aria-label="Footer">
-        <h2 class={titleClass}>Nav</h2>
+        <h2 class:list={titleClass}>Nav</h2>
         <ul class="flex flex-col items-start gap-3">
           {mainNav.map((item) => (
             <li>
-              <a class={navLinkClass} href={url(item.href)}>
+              <a class:list={navLinkClass} href={url(item.href)}>
                 {item.title}
               </a>
             </li>

@@ -1,0 +1,12 @@
+---
+// Raw HTML from a trusted, build-time source: an icon set's SVG markup, or a page Starlight already
+// rendered from repo content. The one place such HTML is injected, so it's easy to audit: never
+// pass it anything a visitor, form, query string or third-party API supplied. For text with
+// **bold**, use InlineMarkdown; for structured data, JsonLd.
+interface Props {
+  html: string;
+}
+---
+
+{/* eslint-disable-next-line astro/no-set-html-directive -- trusted build-time HTML only (see above) */}
+<Fragment set:html={Astro.props.html} />

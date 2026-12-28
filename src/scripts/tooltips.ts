@@ -22,7 +22,8 @@ function place(wrapper: Element) {
 }
 
 function onEnter(event: Event) {
-  const wrapper = (event.target as Element | null)?.closest?.("[data-tooltip]");
+  const { target } = event;
+  const wrapper = target instanceof Element ? target.closest("[data-tooltip]") : null;
   if (!wrapper) return;
   // Place it now if :hover / :focus-within already shows it (mouse, keyboard, and the mouseover a
   // tap sends), and again next frame for the cases where the tooltip only shows after the event

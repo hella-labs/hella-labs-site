@@ -1,6 +1,10 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
+    // Astro's JSX types for the TSX that astro-eslint-parser makes of each .astro file, so typed
+    // lint rules can resolve template expressions (astro check doesn't need it)
+    "jsxImportSource": "astro",
+    "noUncheckedIndexedAccess": true,
     "paths": {
       "@src/*": ["./src/*"]
     }

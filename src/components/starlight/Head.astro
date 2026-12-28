@@ -3,6 +3,7 @@
 // the Learn section uses the same typefaces as the rest of the site, and its structured data: the
 // site-wide Organization/WebSite, a BreadcrumbList, and the Learn glossary (DefinedTerm +
 // DefinedTermSet, LearningResource) built in src/utils/seo.ts.
+import JsonLd from "@src/components/JsonLd.astro";
 import Default from "@astrojs/starlight/components/Head.astro";
 import { Font } from "astro:assets";
 import { getCollection } from "astro:content";
@@ -58,5 +59,5 @@ const structuredData = [
 <Font cssVariable="--font-poppins" preload={[{ weight: "500" }, { weight: "700" }]} />
 <Font cssVariable="--font-roboto-mono" />
 {structuredData.map((data) => (
-  <script type="application/ld+json" set:html={JSON.stringify(data)} />
+  <JsonLd data={data} />
 ))}

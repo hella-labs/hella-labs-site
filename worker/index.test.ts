@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import worker from "./index";
 
-const send = vi.fn();
+const send = vi.fn<(email: { text?: string }) => Promise<unknown>>();
 const assetsFetch = vi.fn();
 const env = {
   SEND_EMAIL: { send },
@@ -65,14 +65,14 @@ describe("POST /api/contact", () => {
 
   it("includes ticked services for service inquiry types", async () => {
     await call(post({ ...validFields, services: ["Custom Discord Bot", "Web3 Tooling & SDKs"] }));
-    expect(send.mock.calls[0][0].text).toContain(
+    expect(send.mock.lastCall?.[0].text).toContain(
       "Services: Custom Discord Bot, Web3 Tooling & SDKs",
     );
   });
 
   it("ignores services for other inquiry types", async () => {
     await call(post({ ...validFields, inquiry_type: "Events", services: ["Custom Discord Bot"] }));
-    expect(send.mock.calls[0][0].text).not.toContain("Services:");
+    expect(send.mock.lastCall?.[0].text).not.toContain("Services:");
   });
 
   it("redirects plain form posts to the thanks page", async () => {

@@ -45,7 +45,7 @@ function parseDate(frontmatter: string, field: string): Date | undefined {
 function parseTags(frontmatter: string): string[] {
   const inline = /^tags:\s*\[(.*)\]\s*$/m.exec(frontmatter);
   const block = /^tags:\s*\n((?:\s+-\s.*\n?)+)/m.exec(frontmatter);
-  const raw = inline ? inline[1].split(",") : (block?.[1].split("\n") ?? []);
+  const raw = inline?.[1]?.split(",") ?? block?.[1]?.split("\n") ?? [];
   return raw
     .map((tag) =>
       tag
@@ -142,7 +142,7 @@ export function createLastmodResolver(base = "/"): (url: string) => Date | undef
 
   return (url) => {
     const segments = new URL(url).pathname.slice(prefix.length).split("/").filter(Boolean);
-    const [first = "", second] = segments;
+    const [first = "", second = ""] = segments;
     const path = `/${segments.map((s) => `${s}/`).join("")}`;
 
     if (segments.length === 1 && posts.has(first)) return posts.get(first)?.modified;
