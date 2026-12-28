@@ -134,7 +134,12 @@
   --shadow-glow:
     0 0 5px 5px rgb(247 0 119 / 0.25), 0 0 10px 5px rgb(174 0 238 / 0.25),
     0 0 12px 5px rgb(255 255 255 / 0.25);
-  --shadow-button: 0 0 2px 3px rgb(239 151 232 / 0.25), 0 0 4px 5px rgb(239 151 232 / 0.25);
+  /* Primary button at rest: a smaller, fainter version of its hover glow (below), pink on the
+     left to purple on the right like the fill, so hovering reads as the same glow brightening */
+  --shadow-button:
+    -4px 0 10px -3px color-mix(in srgb, var(--hl-gradient-from) 45%, transparent),
+    4px 0 10px -3px color-mix(in srgb, var(--hl-gradient-to) 45%, transparent),
+    0 0 6px -2px color-mix(in srgb, var(--hl-gradient-to) 25%, transparent);
   /* Button hover glows: a box-shadow can't be a gradient, so each glow is two soft shadows, pulled
      left in the fill's start color and right in its end color, over a faint halo of both. They
      follow the button's own fill: brand pink → purple (primary), teal → logo cyan (secondary),
