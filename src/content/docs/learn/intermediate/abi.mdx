@@ -1,0 +1,177 @@
+---
+title: Application Binary Interface (ABI)
+description: What is a smart contract ABI, why do apps and wallets need one to talk to a contract, and why not just use a normal JSON API? Explained in plain English for a five-year-old, a teenager, a tech-savvy adult and a CS grad.
+summary: The menu and the language a smart contract understands, so apps and wallets know how to call it and read its answers.
+lastUpdated: 2026-12-28
+related:
+  - learn/intermediate/evm
+  - learn/basics/smart-contract
+  - learn/basics/wallet
+sidebar:
+  order: 1
+---
+
+import ExplainTier from "@src/components/learn/ExplainTier.astro";
+import ExplainPoint from "@src/components/learn/ExplainPoint.astro";
+import LearnTags from "@src/components/learn/LearnTags.astro";
+import RelatedGuides from "@src/components/learn/RelatedGuides.astro";
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+<LearnTags tags={["Interoperability", "Programmability"]} />
+
+<ExplainTier tier="kid">
+
+## Explain like I'm 5
+
+<ExplainPoint kind="what">
+  An ABI is like the picture menu taped to a vending machine. It shows which buttons there are, what
+  each one does and what coins it takes.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  Without the menu you'd just be pressing random buttons. With it, anyone can walk up and get
+  exactly the snack they want.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  The machine doesn't come with its own menu. Someone has to make one and stick it on, and if they
+  stick on the wrong one, you could press the wrong button.
+</ExplainPoint>
+
+<ExplainPoint kind="alternative" label="Why don't we just ask the machine what it does?">
+  The machine only understands button presses, not questions. Teaching it to talk would make it much
+  bigger and more expensive.
+</ExplainPoint>
+
+</ExplainTier>
+
+<ExplainTier tier="teen">
+
+## Explain like I'm 14
+
+<ExplainPoint kind="what">
+  An ABI is a file that lists everything a smart contract can do, like "send tokens" or "check a
+  balance", and what information each action needs. Apps and wallets read it to know how to talk to
+  the contract.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  It's what lets your wallet turn a tap on "Send 10 tokens" into a message the contract understands,
+  and turn the contract's reply back into something readable. Any app can use the same ABI, so the
+  contract works with all of them.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  The ABI isn't stored on the blockchain with the contract, so you have to find it somewhere else.
+  Without it, a transaction is just a long string of numbers, and your wallet can't show you what
+  you're actually agreeing to.
+</ExplainPoint>
+
+<ExplainPoint kind="alternative" label="Why don't we just use a normal app API, like websites do?">
+  Website APIs send wordy text, which is fine when data is free to send. On Ethereum, every byte
+  costs a fee, so contracts use a compact, fixed format instead.
+</ExplainPoint>
+
+</ExplainTier>
+
+<ExplainTier tier="adult">
+
+## Explain like I'm a tech-savvy adult
+
+<ExplainPoint kind="what">
+  The ABI is the interface spec for a [smart contract](/learn/basics/smart-contract/): a JSON list
+  of its functions, events and errors, with each input and output type. It also names the standard
+  binary encoding that apps use to package a call as transaction data, and to unpack the results and
+  logs the contract returns.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  It's the contract equivalent of an OpenAPI spec. Libraries like ethers.js and viem read it to give
+  you typed functions such as `transfer(to, amount)`, block explorers use it to decode transactions
+  and events, and [wallets](/learn/basics/wallet/) use it to show what you're about to sign. Shared
+  standards like ERC-20 are, at heart, a common ABI that every token implements.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  The compiler produces the ABI, but it isn't part of the deployed contract, so you rely on the
+  project or a verified-source service like Etherscan or Sourcify to publish the right one. Without
+  it, wallets fall back to "blind signing" raw hex, a favorite trick of phishing sites. And if a
+  contract is upgraded, an out-of-date ABI can quietly break your app.
+</ExplainPoint>
+
+<ExplainPoint kind="alternative" label="Why don't we just send JSON to the contract?">
+  Contracts run on the [EVM](/learn/intermediate/evm/), where every byte of input costs gas and
+  every parsing step costs more. JSON is bulky and slow to parse; the ABI's fixed binary layout is
+  small and quick to decode.
+</ExplainPoint>
+
+</ExplainTier>
+
+<ExplainTier tier="grad">
+
+## Explain like I'm a CS grad
+
+<ExplainPoint kind="what">
+  The Solidity ABI is both an interface description and a calling convention. A call's calldata
+  starts with a 4-byte function selector, the first 4 bytes of the Keccak-256 hash of the canonical
+  signature (`transfer(address,uint256)` → `0xa9059cbb`), followed by arguments encoded in 32-byte
+  words. Static types are encoded in place; dynamic types (`bytes`, `string`, `T[]`) are given as
+  offsets into a tail section. Events use the hash of their signature as topic 0, with up to three
+  indexed parameters as further topics.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  Fixed 32-byte slots line up with the EVM's word size, so a contract can decode an argument with a
+  single `CALLDATALOAD` at a known offset instead of running a parser. It's also language-neutral:
+  Solidity, Vyper and hand-written assembly all agree on the same wire format, so contracts written
+  in different languages can call one another.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  The encoding isn't self-describing: without the ABI, calldata is opaque, and reverse lookups such
+  as 4byte.directory only guess at signatures. A 4-byte selector can collide, which proxy contracts
+  have to guard against (selector clashes). Padding every value to 32 bytes wastes calldata, which
+  matters on L1 (16 gas per non-zero byte, 4 per zero byte) and is why rollups compress it, and
+  `abi.encodePacked` trades that padding away for ambiguity and hash-collision bugs.
+</ExplainPoint>
+
+<ExplainPoint
+  kind="alternative"
+  label="Why don't we just use Protocol Buffers or another self-describing format?"
+>
+  Tags and varints add bytes you pay gas for and need a decoding loop that costs gas on every call.
+  The ABI gives up self-description for fixed-offset decoding and moves the schema off-chain, which
+  suits a machine where computation and bytes are both scarce.
+</ExplainPoint>
+
+</ExplainTier>
+
+## Keep learning
+
+<RelatedGuides />
+
+## Dive deeper
+
+<CardGrid>
+  <LinkCard
+    title="Contract ABI Specification (Solidity docs)"
+    description="The full encoding rules: selectors, static and dynamic types, events and errors."
+    href="https://docs.soliditylang.org/en/latest/abi-spec.html"
+    target="_blank"
+    rel="noopener"
+  />
+  <LinkCard
+    title="Smart contract anatomy (ethereum.org docs)"
+    description="How functions, events and the ABI fit together in a deployed contract."
+    href="https://ethereum.org/developers/docs/smart-contracts/anatomy/"
+    target="_blank"
+    rel="noopener"
+  />
+  <LinkCard
+    title="Contract ABI (viem docs)"
+    description="Using an ABI from TypeScript to encode calls and decode results with full types."
+    href="https://viem.sh/docs/contract/getContract"
+    target="_blank"
+    rel="noopener"
+  />
+</CardGrid>
