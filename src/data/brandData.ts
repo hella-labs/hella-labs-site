@@ -130,4 +130,9 @@ export const brandPaletteNotes = {
 export const brandFonts = [
   { name: "Poppins", role: "Headings, navigation and buttons", class: "font-heading" },
   { name: "Roboto Mono", role: "Body copy and code", class: "font-mono" },
+  {
+    name: "JetBrains Mono",
+    role: "Display titles and text effects (SemiBold 600)",
+    class: "font-display font-semibold",
+  },
 ];

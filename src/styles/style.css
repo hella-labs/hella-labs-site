@@ -103,6 +103,8 @@
   /* Fonts come from the Astro Fonts API (astro.config.mjs) */
   --font-heading: var(--font-poppins), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-roboto-mono), "Courier New", "Lucida Console", Monaco, monospace;
+  /* Display headings and the text effects (.fx-blueprint, .fx-voltage, …): weight 600 only */
+  --font-display: var(--font-jetbrains-mono), "Courier New", monospace;
 }
 
 @theme {
