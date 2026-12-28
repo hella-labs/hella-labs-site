@@ -60,6 +60,8 @@ const services = defineCollection({
       // Shorter title for the services index card (defaults to `title`)
       cardTitle: z.string().optional(),
       description: z.string(),
+      // One- or two-sentence blurb under the title on the services index card (~25 words)
+      summary: z.string().max(200),
       image: image(),
       imageAlt: z.string(),
       icon: z.string(),

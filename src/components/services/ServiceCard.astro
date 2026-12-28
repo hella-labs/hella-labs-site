@@ -1,7 +1,9 @@
 ---
-// Service tile on the offerings index: glowing icon, gradient title link and Build/Launch label
+// Service tile on the offerings index: glowing icon, gradient title link, Build/Launch label, a
+// short blurb (`summary`) and a "Learn more" button to the service page
 import type { CollectionEntry } from "astro:content";
 import { Icon } from "astro-icon/components";
+import Button from "@src/components/Button.astro";
 import { serviceTypeIcon } from "@src/components/services/serviceType";
 import { url } from "@src/utils/path";
 
@@ -10,7 +12,8 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const { title, cardTitle, icon, type } = service.data;
+const { title, cardTitle, icon, type, summary } = service.data;
+const href = `/services/${service.id}/`;
 ---
 
 <article class="flex h-full flex-col items-center rounded-2xl border border-line bg-surface-muted p-5 text-center shadow-glow">
@@ -18,7 +21,7 @@ const { title, cardTitle, icon, type } = service.data;
     <Icon name={icon} class="icon-glow" aria-hidden="true" />
   </div>
   <h2 class="mx-auto my-3 w-fit text-2xl">
-    <a href={url(`/services/${service.id}/`)} class="text-gradient hover:opacity-80">
+    <a href={url(href)} class="text-gradient hover:opacity-80">
       {cardTitle ?? title}
     </a>
     <span class="mt-1 block h-0.5 bg-brand-gradient" aria-hidden="true"></span>
@@ -27,4 +30,8 @@ const { title, cardTitle, icon, type } = service.data;
     <Icon name={serviceTypeIcon[type]} class="text-primary" aria-hidden="true" />
     <span class="text-gradient">{type}</span>
   </p>
+  <p class="mt-3 mb-6 text-sm text-fg-muted">{summary}</p>
+  <Button href={href} variant="secondary" size="sm" icon="fa6-solid:arrow-right" class="mt-auto">
+    Learn more<span class="sr-only"> about {cardTitle ?? title}</span>
+  </Button>
 </article>
