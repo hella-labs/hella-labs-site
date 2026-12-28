@@ -1,0 +1,48 @@
+---
+// Round icon buttons linking to a team member's external profiles (their `sameAs` in teamData.ts),
+// used by the team page profiles and the author bio under blog posts. The `!` utilities keep the
+// row unstyled when it's rendered inside .prose content.
+import { Icon } from "astro-icon/components";
+import type { TeamMember } from "@src/data/teamData";
+
+interface Props {
+  member: TeamMember;
+  class?: string;
+}
+
+const { member, class: className } = Astro.props;
+
+// Label and icon for each external profile, by host
+const profileSites: Record<string, { label: string; icon: string }> = {
+  "linkedin.com": { label: "LinkedIn", icon: "fa6-brands:linkedin" },
+  "x.com": { label: "X (Twitter)", icon: "fa6-brands:x-twitter" },
+  "github.com": { label: "GitHub", icon: "fa6-brands:github" },
+  "stackoverflow.com": { label: "Stack Overflow", icon: "fa6-brands:stack-overflow" },
+  "medium.com": { label: "Medium", icon: "fa6-brands:medium" },
+};
+const links = member.sameAs.map((href) => {
+  const site = profileSites[new URL(href).hostname.replace(/^www\./, "")];
+  if (!site) throw new Error(`ProfileLinks: no label/icon for profile link ${href}`);
+  return { href, ...site };
+});
+---
+
+<ul
+  class:list={["mb-0! flex list-none! flex-wrap gap-2 pl-0!", className]}
+  aria-label={`${member.name}'s profiles`}
+>
+  {links.map((link) => (
+    <li class="mt-0!">
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener"
+        aria-label={`${member.name} on ${link.label}`}
+        title={link.label}
+        class="flex size-10 items-center justify-center rounded-full border border-line text-heading transition-colors hover:border-primary hover:text-primary"
+      >
+        <Icon name={link.icon} class="size-5" aria-hidden="true" />
+      </a>
+    </li>
+  ))}
+</ul>

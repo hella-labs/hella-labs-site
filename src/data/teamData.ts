@@ -140,3 +140,10 @@ export const teamMembers: TeamMember[] = [
     ],
   },
 ];
+
+// The team member with this name; throws so a typo fails the build instead of rendering nothing
+export function getTeamMember(name: string): TeamMember {
+  const member = teamMembers.find((m) => m.name === name);
+  if (!member) throw new Error(`No team member named "${name}" in src/data/teamData.ts`);
+  return member;
+}

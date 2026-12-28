@@ -1,0 +1,63 @@
+---
+// "Written by" card at the end of a blog post, styled like the team page profiles
+// (src/components/content/TeamProfile.astro): headshot, name, job title, bio and profile links,
+// from src/data/teamData.ts. Links to the author's full profile on /team/.
+import { Icon } from "astro-icon/components";
+import OptimizedImage from "@src/components/OptimizedImage.astro";
+import ProfileLinks from "@src/components/team/ProfileLinks.astro";
+import { siteData } from "@src/data/siteData";
+import { getTeamMember } from "@src/data/teamData";
+import { url } from "@src/utils/path";
+import { tagSlug } from "@src/utils/text";
+
+const { author } = siteData;
+const member = getTeamMember(author.name);
+const firstName = member.name.split(" ")[0];
+const profileHref = url(`${author.href}#${tagSlug(member.name)}`);
+---
+
+<section
+  class="mt-10 rounded-2xl border border-line bg-surface-muted p-5 sm:p-6"
+  aria-labelledby="author-bio-heading"
+>
+  <p class="mb-4 text-center font-heading text-xs font-semibold tracking-wide text-primary uppercase sm:text-left">
+    Written by
+  </p>
+  <div class="flex flex-col gap-5 sm:flex-row">
+    <a
+      href={profileHref}
+      class="shrink-0 self-center sm:self-start"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <OptimizedImage
+        src={author.avatar}
+        alt=""
+        widths={[96, 192]}
+        sizes="96px"
+        class="m-1.5 size-24 rounded-full object-cover shadow-md ring-2 ring-primary ring-offset-4 ring-offset-surface-muted"
+      />
+    </a>
+    <div class="text-center sm:text-left">
+      <h2 id="author-bio-heading" class="text-2xl text-heading">
+        <a href={profileHref} class="underline-offset-2 hover:underline">
+          {member.name}
+        </a>
+      </h2>
+      <p class="mt-1 font-heading text-sm font-medium text-primary sm:text-base">
+        {member.jobTitle}
+      </p>
+      {member.description && <p class="mt-3 text-sm text-fg">{member.description}</p>}
+      <div class="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+        <ProfileLinks member={member} class="justify-center sm:justify-start" />
+        <a
+          href={profileHref}
+          class="inline-flex items-center gap-2 font-heading text-sm font-semibold text-primary underline decoration-transparent underline-offset-2 hover:decoration-current"
+        >
+          More about {firstName}
+          <Icon name="fa6-solid:arrow-right" class="size-3" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
