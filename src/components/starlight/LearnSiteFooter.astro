@@ -9,12 +9,14 @@ import logoDark from "@src/assets/images/brand/hella-logo-3.jpg";
 import logoLight from "@src/assets/images/brand/hella-logo-4.jpg";
 import { siteData } from "@src/data/siteData";
 import { footerSocialLinks } from "@src/data/socialData";
-import { mainNav } from "@src/data/navigationData";
 import { guidePath, isLearnGuide, sortGuides } from "@src/utils/learn";
 import { url } from "@src/utils/path";
 
 const guides = sortGuides(await getCollection("docs", isLearnGuide));
-const services = mainNav.find((item) => item.title === "Services")?.children ?? [];
+const inSection = (section: string) =>
+  guides.filter((guide) => guide.id.startsWith(`learn/${section}/`));
+const basics = inSection("basics");
+const intermediate = inSection("intermediate");
 const year = new Date().getFullYear();
 const { footer } = siteData;
 ---
@@ -48,13 +50,13 @@ const { footer } = siteData;
         </ul>
       </div>
 
-      <nav aria-label="Learn guides" class="wide">
-        <h2>Learn</h2>
+      <nav aria-label="Basics guides" class="wide">
+        <h2>Basics</h2>
         <ul class="guides">
           <li>
             <a href={url("/learn/")}>Overview</a>
           </li>
-          {guides.map((guide) => (
+          {basics.map((guide) => (
             <li>
               <a href={url(guidePath(guide))}>{guide.data.title}</a>
             </li>
@@ -62,28 +64,23 @@ const { footer } = siteData;
         </ul>
       </nav>
 
-      <nav aria-label="Services">
-        <h2>Services</h2>
+      <nav aria-label="Intermediate guides">
+        <h2>Intermediate</h2>
         <ul>
-          {services.map((item) => (
+          {intermediate.map((guide) => (
             <li>
-              <a href={url(item.href)}>{item.title}</a>
+              <a href={url(guidePath(guide))}>{guide.data.title}</a>
             </li>
           ))}
         </ul>
       </nav>
 
-      <nav aria-label="Hella Labs">
-        <h2>Hella Labs</h2>
+      <nav aria-label="Advanced">
+        <h2>Advanced</h2>
         <ul>
           <li>
-            <a href={url("/")}>Home</a>
+            <a href={url("/videos/")}>Videos</a>
           </li>
-          {mainNav.map((item) => (
-            <li>
-              <a href={url(item.href)}>{item.title}</a>
-            </li>
-          ))}
         </ul>
       </nav>
     </div>
@@ -129,7 +126,7 @@ const { footer } = siteData;
     padding: 3rem var(--sl-nav-pad-x) 0;
   }
 
-  /* Brand and Learn take a full row on small screens; the two short link lists share one */
+  /* Brand and Basics take a full row on small screens; Intermediate and Advanced share one */
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -167,7 +164,7 @@ const { footer } = siteData;
     list-style: none;
   }
 
-  /* Twelve-plus guides read better in two columns */
+  /* Twelve-plus Basics guides read better in two columns */
   .guides {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
