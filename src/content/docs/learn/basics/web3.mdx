@@ -2,7 +2,7 @@
 title: Web3
 description: What is Web3? Not a "next internet" but a design philosophy where users own their data, identity and say. Explained in plain English for a five-year-old, a teenager, a tech-savvy adult and a CS grad.
 summary: A way of building apps so you, not the platform, own your data, identity and stuff.
-lastUpdated: 2026-12-19
+lastUpdated: 2026-12-31
 related:
   - learn/basics/decentralization
   - learn/basics/blockchain
@@ -15,7 +15,7 @@ import ExplainTier from "@src/components/learn/ExplainTier.astro";
 import ExplainPoint from "@src/components/learn/ExplainPoint.astro";
 import LearnTags from "@src/components/learn/LearnTags.astro";
 import RelatedGuides from "@src/components/learn/RelatedGuides.astro";
-import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components";
 
 <LearnTags tags={["Design Philosophy", "Governing Principle", "Ideal"]} />
 
@@ -135,6 +135,22 @@ import { CardGrid, LinkCard } from "@astrojs/starlight/components";
 </ExplainPoint>
 
 </ExplainTier>
+
+## Our take
+
+<Aside type="tip" title="From the Hella Labs team">
+
+Web3 is not the next iteration of the internet where every app gets replaced on-chain. It is a design philosophy and systems architecture choice with clear trade-offs. Prioritize open, shared infrastructure and user sovereignty over walled gardens and data silos. Many entrenched systems have no incentive to adopt this approach, and they don't need to.
+
+- **Not everything belongs on-chain.** Blockspace is expensive. In most applications, you should put the bare minimum on-chain—ownership, settlement, and core rules.
+- **Self-custody UX has to evolve.** Managing raw private keys and seed phrases has proven too fragile and unforgiving for everyday users. Mainstream adoption requires smart wallets and account abstraction to deliver the recovery, permissions, and ergonomics people already expect from modern apps.
+- **Choose your trade-offs intentionally.** Building open, composable systems introduces real costs in complexity, latency, and coordination. Web3 works best when you apply it selectively to break lock-in and guarantee exit rights, rather than shoehorning every feature through consensus.
+
+Web3 succeeds as an architectural alternative, not a universal replacement. When you combine minimal on-chain guarantees with familiar wallet UX and off-chain speed, you get systems users can actually trust and use.
+
+**TL;DR:** Web3 is a systems design philosophy, not a total internet replacement—keep on-chain data minimal, fix UX with smart wallets, and build open alternatives to walled gardens.
+
+</Aside>
 
 ## Keep learning
 

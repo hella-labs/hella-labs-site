@@ -1,0 +1,181 @@
+---
+title: Event (Transaction Log)
+description: What is a smart contract event, why do apps watch transaction logs instead of reading contract storage, and why not just use a webhook? Explained in plain English for a five-year-old, a teenager, a tech-savvy adult and a CS grad.
+summary: The receipt a smart contract prints when something happens, so apps can find out without asking it over and over.
+lastUpdated: 2026-12-31
+related:
+  - learn/intermediate/abi
+  - learn/intermediate/evm
+  - learn/basics/smart-contract
+  - learn/basics/gas
+sidebar:
+  order: 2
+---
+
+import ExplainTier from "@src/components/learn/ExplainTier.astro";
+import ExplainPoint from "@src/components/learn/ExplainPoint.astro";
+import LearnTags from "@src/components/learn/LearnTags.astro";
+import RelatedGuides from "@src/components/learn/RelatedGuides.astro";
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+<LearnTags tags={["Datastore", "Programmability", "Interoperability"]} />
+
+<ExplainTier tier="kid">
+
+## Explain like I'm 5
+
+<ExplainPoint kind="what">
+  An event is like the little receipt a shop prints when you buy something. It says what happened:
+  who bought what, and when. It's added to the book so everyone can see.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  The teacher doesn't have to stand in the shop all day watching. She can just look at the receipts
+  later and know exactly what you bought, sold or traded.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  The shop can't read its own old receipts. They're only for the people outside, so the shop has to
+  remember important things in their own book.
+</ExplainPoint>
+
+<ExplainPoint kind="alternative" label="Why doesn't the shop just call your mom?">
+  The shop doesn't know your teacher's phone number, and calling everyone would take forever. It's
+  easier to print a receipt and let anyone who cares come and read it.
+</ExplainPoint>
+
+</ExplainTier>
+
+<ExplainTier tier="teen">
+
+## Explain like I'm 14
+
+<ExplainPoint kind="what">
+  An event is a message a smart contract writes into the blockchain's records when something
+  happens, like "Alex sent 10 tokens to Sam". These messages are saved with the transaction, in what
+  are called logs.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  Apps and wallets listen for these messages to update right away. It's how your wallet shows "you
+  received 10 tokens" without checking every contract on Ethereum, and how websites build your
+  transaction history.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  Contracts can write events but can never read them back, so events can't be used to make decisions
+  inside a contract. And an app only sees them if it's connected to a computer running the
+  blockchain, which is usually a paid service.
+</ExplainPoint>
+
+<ExplainPoint kind="alternative" label="Why don't apps just check the contract every few seconds?">
+  They can, but asking over and over is slow and wasteful, and it only tells you how things are now,
+  not what changed or who changed it. Events give you the full story of every change.
+</ExplainPoint>
+
+</ExplainTier>
+
+<ExplainTier tier="adult">
+
+## Explain like I'm a tech-savvy adult
+
+<ExplainPoint kind="what">
+  An event is a short, standardized note a [smart contract](/learn/basics/smart-contract/) leaves
+  behind when something happens, such as "10 USDC moved from this account to that one". The note is
+  saved alongside the transaction as a permanent public record, and the contract's
+  [ABI](/learn/intermediate/abi/) works like a key that lets apps turn it into readable information.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  Events are how everything outside the blockchain keeps up with it. Your wallet uses them to show
+  "you received 10 USDC", sites like Etherscan list them as your transaction history, and apps use
+  them to refresh balances and send notifications. Token standards require them, so every wallet can
+  track any token the same way without custom work for each one.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  Writing an event is much cheaper than saving data inside the contract, but it still adds a little
+  to the [gas](/learn/basics/gas/) fee. The contract can't look back at its own events, so anything
+  it needs to remember has to be stored separately. Searching years of events is slow, so most apps
+  pay a data service to do it for them. And a very recent event can occasionally be undone if the
+  network briefly disagrees about the latest block, so apps wait a few seconds before treating it as
+  final.
+</ExplainPoint>
+
+<ExplainPoint kind="alternative" label="Why doesn't the contract just send a notification?">
+  A contract runs on thousands of computers at once, so a notification would go out thousands of
+  times, and the [EVM](/learn/intermediate/evm/) doesn't allow contracts to reach the internet
+  anyway. Events flip it around: the contract posts a public note, and any app that cares picks it
+  up.
+</ExplainPoint>
+
+</ExplainTier>
+
+<ExplainTier tier="grad">
+
+## Explain like I'm a CS grad
+
+<ExplainPoint kind="what">
+  The `LOG0`–`LOG4` opcodes append an entry to the transaction receipt with the emitting address, up
+  to four 32-byte topics and an arbitrary data blob. Solidity uses topic 0 for the Keccak-256 hash
+  of the event signature (`Transfer(address,address,uint256)` → `0xddf252ad…`) and puts `indexed`
+  parameters in the remaining topics, ABI-encoding the rest into data. `anonymous` events drop topic
+  0 to free a fourth indexed slot.
+</ExplainPoint>
+
+<ExplainPoint kind="why">
+  Logs are write-only from inside the EVM and aren't part of the state trie, so nodes never have to
+  read them to execute later blocks. That's why they're cheap: 375 gas per log, 375 per topic and 8
+  per data byte, versus 20,000 to set a fresh storage slot. Each block header carries a 2048-bit
+  bloom filter of addresses and topics, so a client can skip blocks that can't contain a match when
+  running `eth_getLogs`.
+</ExplainPoint>
+
+<ExplainPoint kind="tradeoff">
+  Indexed values are stored as topics, so dynamic types (`string`, `bytes`, arrays) are reduced to
+  their hash and can only be matched, not recovered. The bloom filters saturate on busy blocks,
+  which makes historical scans slow and pushes everyone toward indexers. Logs can't be proven to a
+  light client without the receipt trie, and EIP-4444 history expiry means nodes may stop serving
+  old ones, so archives move to dedicated providers.
+</ExplainPoint>
+
+<ExplainPoint
+  kind="alternative"
+  label="Why don't we just store an on-chain append-only array of events?"
+>
+  Contracts could read it, but each entry would cost a 20,000-gas storage write and bloat every
+  node's state forever. Logs trade on-chain readability for cheap, prunable records committed to by
+  the receipts root, which is all off-chain consumers actually need.
+</ExplainPoint>
+
+</ExplainTier>
+
+## Keep learning
+
+<RelatedGuides />
+
+## Dive deeper
+
+<CardGrid>
+  <LinkCard
+    title="Events (Solidity docs)"
+    description="Declaring and emitting events, indexed parameters and anonymous events."
+    href="https://docs.soliditylang.org/en/latest/contracts.html#events"
+    target="_blank"
+    rel="noopener"
+  />
+  <LinkCard
+    title="Events and logs (ethereum.org docs)"
+    description="How logs are stored in receipts and how apps listen for them."
+    href="https://ethereum.org/developers/docs/smart-contracts/anatomy/#events-and-logs"
+    target="_blank"
+    rel="noopener"
+  />
+  <LinkCard
+    title="watchContractEvent (viem docs)"
+    description="Subscribing to a contract's events from TypeScript, fully typed from its ABI."
+    href="https://viem.sh/docs/contract/watchContractEvent"
+    target="_blank"
+    rel="noopener"
+  />
+</CardGrid>
